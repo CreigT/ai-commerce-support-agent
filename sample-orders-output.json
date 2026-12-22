@@ -1,0 +1,322 @@
+{
+  "module": "Sales / Order Agent v1.0.0",
+  "sponsor": "CREIGNIFICENT LLC",
+  "generatedAt": "2026-12-16T16:58:13.736Z",
+  "status": "draft — human review required; no payment taken, nothing sent",
+  "currency": "USD",
+  "source": "sample Day 5 inventory",
+  "orders": [
+    {
+      "orderId": "SO-20261216-003",
+      "createdAt": "2026-12-16T16:58:13.536Z",
+      "date": "2026-12-16",
+      "module": "Sales / Order Agent v1.0.0",
+      "sponsor": "CREIGNIFICENT LLC",
+      "status": "draft",
+      "paymentStatus": "unpaid — no real payment taken",
+      "currency": "USD",
+      "customer": {
+        "name": "Cy Corp",
+        "email": "orders@cy-corp.example.net",
+        "address": "1 Main St\nSpringfield"
+      },
+      "lines": [
+        {
+          "sku": "daily-automation-report",
+          "name": "Daily Automation Report",
+          "qty": 8,
+          "unitPrice": 13.75,
+          "lineTotal": 110
+        }
+      ],
+      "shipping": {
+        "method": "standard",
+        "label": "Standard (3–5 business days)",
+        "fee": 0
+      },
+      "discount": {
+        "code": "",
+        "pct": 0,
+        "amount": 0
+      },
+      "tax": {
+        "label": "estimate",
+        "ratePct": 7.25,
+        "base": 110,
+        "amount": 7.98,
+        "note": "Flat-rate estimate only — not a tax calculation."
+      },
+      "totals": {
+        "subtotal": 110,
+        "discount": 0,
+        "merchandise": 110,
+        "shipping": 0,
+        "taxEstimate": 7.98,
+        "grandTotal": 117.98,
+        "units": 8
+      },
+      "notes": "",
+      "stockAfter": [
+        {
+          "sku": "daily-automation-report",
+          "availableUnits": 592,
+          "reorderPoint": 30,
+          "lowStock": false
+        }
+      ],
+      "warnings": [
+        "Free standard shipping applied (merchandise ≥ $100.00)."
+      ]
+    },
+    {
+      "orderId": "SO-20261216-002",
+      "createdAt": "2026-12-16T16:58:13.470Z",
+      "date": "2026-12-16",
+      "module": "Sales / Order Agent v1.0.0",
+      "sponsor": "CREIGNIFICENT LLC",
+      "status": "draft",
+      "paymentStatus": "unpaid — no real payment taken",
+      "currency": "USD",
+      "customer": {
+        "name": "Ben",
+        "email": "ben@example.org",
+        "address": "1 Main St\nSpringfield"
+      },
+      "lines": [
+        {
+          "sku": "ai-tools-for-small-business-templates-templates",
+          "name": "AI Tools for Small Business Templates Templates",
+          "qty": 1,
+          "unitPrice": 37,
+          "lineTotal": 37
+        }
+      ],
+      "shipping": {
+        "method": "express",
+        "label": "Express (1–2 business days)",
+        "fee": 14.99
+      },
+      "discount": {
+        "code": "VIP25",
+        "pct": 20,
+        "amount": 7.4
+      },
+      "tax": {
+        "label": "estimate",
+        "ratePct": 7.25,
+        "base": 29.6,
+        "amount": 2.15,
+        "note": "Flat-rate estimate only — not a tax calculation."
+      },
+      "totals": {
+        "subtotal": 37,
+        "discount": 7.4,
+        "merchandise": 29.6,
+        "shipping": 14.99,
+        "taxEstimate": 2.15,
+        "grandTotal": 46.74,
+        "units": 1
+      },
+      "notes": "",
+      "stockAfter": [
+        {
+          "sku": "ai-tools-for-small-business-templates-templates",
+          "availableUnits": 8,
+          "reorderPoint": 47,
+          "lowStock": true
+        }
+      ],
+      "warnings": [
+        "Discount code VIP25 is 25 % — capped at the 20 % maximum.",
+        "LOW STOCK — 8 left vs reorder point 47. Hand back to the Inventory agent (Day 5) to reorder."
+      ]
+    },
+    {
+      "orderId": "SO-20261216-001",
+      "createdAt": "2026-12-16T16:58:13.370Z",
+      "date": "2026-12-16",
+      "module": "Sales / Order Agent v1.0.0",
+      "sponsor": "CREIGNIFICENT LLC",
+      "status": "draft",
+      "paymentStatus": "unpaid — no real payment taken",
+      "currency": "USD",
+      "customer": {
+        "name": "Ada Buyer",
+        "email": "Ada@example.com",
+        "address": "1 Main St\nSpringfield"
+      },
+      "lines": [
+        {
+          "sku": "prompts-pack-for-ai-tools-for-small-business",
+          "name": "Prompts Pack for AI Tools for Small Business",
+          "qty": 2,
+          "unitPrice": 21.99,
+          "lineTotal": 43.98
+        },
+        {
+          "sku": "ai-tools-for-small-business-templates-templates",
+          "name": "AI Tools for Small Business Templates Templates",
+          "qty": 1,
+          "unitPrice": 37,
+          "lineTotal": 37
+        }
+      ],
+      "shipping": {
+        "method": "standard",
+        "label": "Standard (3–5 business days)",
+        "fee": 5.99
+      },
+      "discount": {
+        "code": "WELCOME10",
+        "pct": 10,
+        "amount": 8.1
+      },
+      "tax": {
+        "label": "estimate",
+        "ratePct": 7.25,
+        "base": 72.88,
+        "amount": 5.28,
+        "note": "Flat-rate estimate only — not a tax calculation."
+      },
+      "totals": {
+        "subtotal": 80.98,
+        "discount": 8.1,
+        "merchandise": 72.88,
+        "shipping": 5.99,
+        "taxEstimate": 5.28,
+        "grandTotal": 84.15,
+        "units": 3
+      },
+      "notes": "Gift wrap please",
+      "stockAfter": [
+        {
+          "sku": "prompts-pack-for-ai-tools-for-small-business",
+          "availableUnits": 38,
+          "reorderPoint": 63,
+          "lowStock": true
+        },
+        {
+          "sku": "ai-tools-for-small-business-templates-templates",
+          "availableUnits": 9,
+          "reorderPoint": 47,
+          "lowStock": true
+        }
+      ],
+      "warnings": [
+        "LOW STOCK — 38 left vs reorder point 63. Hand back to the Inventory agent (Day 5) to reorder.",
+        "LOW STOCK — 9 left vs reorder point 47. Hand back to the Inventory agent (Day 5) to reorder."
+      ]
+    }
+  ],
+  "stockAfter": [
+    {
+      "sku": "prompts-pack-for-ai-tools-for-small-business",
+      "name": "Prompts Pack for AI Tools for Small Business",
+      "availableUnits": 38,
+      "reorderPoint": 63,
+      "lowStock": true,
+      "stockStatus": "low-stock",
+      "inventoryStatus": "reorder-urgent"
+    },
+    {
+      "sku": "daily-automation-report",
+      "name": "Daily Automation Report",
+      "availableUnits": 592,
+      "reorderPoint": 30,
+      "lowStock": false,
+      "stockStatus": "ok",
+      "inventoryStatus": "overstock"
+    },
+    {
+      "sku": "ai-tools-for-small-business-templates-templates",
+      "name": "AI Tools for Small Business Templates Templates",
+      "availableUnits": 8,
+      "reorderPoint": 47,
+      "lowStock": true,
+      "stockStatus": "low-stock",
+      "inventoryStatus": "reorder-urgent"
+    }
+  ],
+  "lowStockHandBack": [
+    {
+      "sku": "prompts-pack-for-ai-tools-for-small-business",
+      "name": "Prompts Pack for AI Tools for Small Business",
+      "availableUnits": 38,
+      "threshold": 63,
+      "basis": "reorder point",
+      "message": "LOW STOCK — 38 left vs reorder point 63. Hand back to the Inventory agent (Day 5) to reorder."
+    },
+    {
+      "sku": "ai-tools-for-small-business-templates-templates",
+      "name": "AI Tools for Small Business Templates Templates",
+      "availableUnits": 8,
+      "threshold": 47,
+      "basis": "reorder point",
+      "message": "LOW STOCK — 8 left vs reorder point 47. Hand back to the Inventory agent (Day 5) to reorder."
+    }
+  ],
+  "forSupport": [
+    {
+      "orderId": "SO-20261216-003",
+      "customerName": "Cy Corp",
+      "sku": "daily-automation-report",
+      "qty": 8,
+      "total": 117.98,
+      "lineTotal": 110,
+      "status": "draft",
+      "paymentStatus": "unpaid — no real payment taken",
+      "shippingMethod": "standard",
+      "orderDate": "2026-12-16"
+    },
+    {
+      "orderId": "SO-20261216-002",
+      "customerName": "Ben",
+      "sku": "ai-tools-for-small-business-templates-templates",
+      "qty": 1,
+      "total": 46.74,
+      "lineTotal": 37,
+      "status": "draft",
+      "paymentStatus": "unpaid — no real payment taken",
+      "shippingMethod": "express",
+      "orderDate": "2026-12-16"
+    },
+    {
+      "orderId": "SO-20261216-001",
+      "customerName": "Ada Buyer",
+      "sku": "prompts-pack-for-ai-tools-for-small-business",
+      "qty": 2,
+      "total": 84.15,
+      "lineTotal": 43.98,
+      "status": "draft",
+      "paymentStatus": "unpaid — no real payment taken",
+      "shippingMethod": "standard",
+      "orderDate": "2026-12-16"
+    },
+    {
+      "orderId": "SO-20261216-001",
+      "customerName": "Ada Buyer",
+      "sku": "ai-tools-for-small-business-templates-templates",
+      "qty": 1,
+      "total": 84.15,
+      "lineTotal": 37,
+      "status": "draft",
+      "paymentStatus": "unpaid — no real payment taken",
+      "shippingMethod": "standard",
+      "orderDate": "2026-12-16"
+    }
+  ],
+  "forKpi": {
+    "orders": 3,
+    "units": 12,
+    "revenue": 233.46,
+    "avgOrderValue": 77.82,
+    "merchandise": 212.48,
+    "discounts": 15.5,
+    "shipping": 20.98,
+    "taxEstimate": 15.41,
+    "grossIncludingTaxEstimate": 248.87,
+    "lowStockSkus": 2,
+    "currency": "USD",
+    "revenueBasis": "draft orders (unpaid): merchandise after discounts + shipping, excluding tax estimate"
+  }
+}

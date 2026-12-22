@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Support Agent — Day 7 | Autonomous AI Commerce</title>
+  <meta name="description" content="Free, no-key Customer Support Agent. Load Day 6 orders, log support tickets, generate editable reply drafts with risky-promise flags, track SLA due times and overdue alerts, and escalate to Day 8 forRefund — in your browser. Drafts only, never auto-sent. Sponsored by CREIGNIFICENT LLC.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:,">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Autonomous AI Commerce — CREIGNIFICENT AI OS">
+  <meta property="og:title" content="Customer Support Agent — Day 7 | Autonomous AI Commerce">
+  <meta property="og:description" content="Log support tickets from Day 6 orders, draft replies with risky-promise guardrails, track SLAs, and escalate to Day 8 forRefund. Runs 100% in your browser. Sponsored by CREIGNIFICENT LLC.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/CreigT/ai-commerce-support-agent/main/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Customer Support Agent — Day 7 of Autonomous AI Commerce. Sponsored by CREIGNIFICENT LLC.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Customer Support Agent — Day 7 | Autonomous AI Commerce">
+  <meta name="twitter:description" content="Draft customer replies, scan for risky promises, track SLA due times, and hand off forRefund escalations. No keys, no servers, never auto-sent. Sponsored by CREIGNIFICENT LLC.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/CreigT/ai-commerce-support-agent/main/og-card.png">
+  <meta name="twitter:image:alt" content="Customer Support Agent — Day 7 of Autonomous AI Commerce.">
+
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --card2:#273449; --text:#f1f5f9; --muted:#a8b5c9; --accent:#22d3ee; --primary:#6366f1; --primary-dark:#4f46e5; --warn:#fbbf24; --ok:#4ade80; --bad:#f87171; --line:#334155; }
+    * { box-sizing:border-box; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); margin:0; line-height:1.55; overflow-x:hidden; }
+    a { color:var(--accent); }
+    .skip { position:absolute; left:-999px; top:0; background:var(--accent); color:#0f172a; padding:.5rem 1rem; z-index:10; }
+    .skip:focus { left:0; }
+    header { padding:2rem 1rem 1.5rem; text-align:center; background:linear-gradient(135deg,#1e1b4b,#0f172a); }
+    header h1 { margin:.5rem 0 .25rem; font-size:clamp(1.6rem,5vw,2.4rem); }
+    header p { margin:0 auto; max-width:720px; color:var(--muted); }
+    .badges { display:flex; flex-wrap:wrap; gap:.45rem; justify-content:center; align-items:center; }
+    .badge { display:inline-block; background:var(--primary); color:#fff; padding:.2rem .75rem; border-radius:999px; font-size:.8rem; font-weight:600; }
+    .badge.sponsor { background:#1e293b; border:1px solid var(--accent); color:var(--accent); }
+    .container { max-width:1040px; margin:0 auto; padding:1rem; }
+    section.panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.25rem; margin:1.25rem 0; }
+    h2 { margin:0 0 .75rem; font-size:1.25rem; word-break:break-word; }
+    h3 { margin:1rem 0 .4rem; font-size:1rem; color:var(--accent); }
+    label { display:block; margin:.75rem 0 .25rem; font-weight:600; font-size:.92rem; }
+    .hint { color:var(--muted); font-size:.82rem; font-weight:400; }
+    input, select, textarea { width:100%; max-width:100%; padding:.6rem; border-radius:6px; border:1px solid var(--line); background:#334155; color:#fff; font:inherit; }
+    textarea { min-height:5.5rem; resize:vertical; }
+    #reply-draft { min-height:9rem; background:#111827; border-color:var(--accent); }
+    .grid { display:grid; gap:0 1rem; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
+    .check { display:flex; gap:.5rem; align-items:center; margin-top:.9rem; font-weight:500; }
+    .check input { width:auto; }
+    button { background:var(--primary); color:#fff; border:none; padding:.6rem 1rem; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; }
+    button:hover { background:var(--primary-dark); }
+    button.ghost { background:transparent; border:1px solid var(--primary); }
+    button.ghost:hover { background:var(--card2); }
+    button.danger { background:transparent; border:1px solid var(--bad); color:#fecaca; }
+    button.danger:hover { background:#7f1d1d; }
+    button.small { padding:.3rem .65rem; font-size:.82rem; }
+    .row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; align-items:center; }
+    .spread { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem; }
+    :focus-visible { outline:3px solid var(--warn); outline-offset:2px; }
+    .box { background:#111827; border:1px solid var(--line); border-radius:8px; padding:.75rem; margin:.4rem 0; white-space:pre-wrap; word-break:break-word; }
+    .kpis { display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); margin:.75rem 0; }
+    .kpi { background:#111827; border:1px solid var(--line); border-radius:10px; padding:.7rem .8rem; }
+    .kpi .k { color:var(--muted); font-size:.78rem; display:block; }
+    .kpi .v { font-size:1.35rem; font-weight:700; display:block; }
+    .kpi.main { border-color:var(--accent); }
+    .kpi.main .v { color:var(--accent); }
+    .kpi.alert { border-color:var(--bad); }
+    .kpi.alert .v { color:var(--bad); }
+    .flags { background:#3b2f0b; border:1px solid var(--warn); border-radius:8px; padding:.75rem 1rem; margin:.75rem 0; }
+    .flags h4 { margin:0 0 .35rem; color:var(--warn); font-size:.95rem; }
+    .flags ul { margin:.25rem 0 0; padding-left:1.2rem; }
+    .ok { color:var(--ok); }
+    .err { color:var(--bad) !important; }
+    #status { min-height:1.4rem; color:var(--ok); font-weight:600; margin:.5rem 0; }
+    .tablewrap { overflow-x:auto; max-width:100%; }
+    table { width:100%; border-collapse:collapse; font-size:.88rem; }
+    th, td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; word-break:break-word; }
+    th { color:var(--accent); }
+    td.num, th.num { text-align:right; white-space:nowrap; word-break:normal; }
+    #data-card th { width:28%; }
+    code { background:#111827; padding:.1rem .35rem; border-radius:4px; word-break:break-word; }
+    footer { text-align:center; padding:2rem 1rem; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); margin-top:2rem; }
+    footer strong { color:var(--text); }
+    .pill { display:inline-block; padding:.12rem .55rem; border-radius:999px; font-size:.78rem; font-weight:700; background:#334155; color:var(--text); margin:.1rem .2rem .1rem 0; }
+    .pill.bad { background:#7f1d1d; color:#fecaca; }
+    .pill.warn { background:#78350f; color:#fde68a; }
+    .pill.good { background:#14532d; color:#bbf7d0; }
+    .pill.info { background:#164e63; color:#cffafe; }
+    .draftbadge { display:inline-block; padding:.18rem .65rem; border-radius:6px; background:#7f1d1d; color:#fecaca; font-weight:700; font-size:.82rem; letter-spacing:.02em; }
+    .ticket-card { background:#111827; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:.9rem; margin:.75rem 0; }
+    .ticket-card.overdue { border-left-color:var(--bad); }
+    .ticket-card.resolved { border-left-color:var(--ok); }
+    .ticket-meta { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin-bottom:.5rem; }
+    .cat-grid { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; }
+    .char-counter { font-size:.8rem; color:var(--muted); text-align:right; margin-top:.2rem; }
+    .inline-select { width:auto; padding:.28rem .5rem; font-size:.82rem; }
+    @media (max-width:560px) {
+      .container { padding:.65rem; }
+      section.panel { padding:.95rem; }
+      .grid { grid-template-columns:1fr; }
+      #data-card th { width:36%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <div class="badges">
+      <span class="badge">Day 7 · Customer Support Agent</span>
+      <span class="badge sponsor">Sponsored by CREIGNIFICENT LLC</span>
+    </div>
+    <h1>Customer Support Agent</h1>
+    <p>Load Day 6 orders, log support tickets, generate policy-checked reply drafts, track SLA due times, and escalate qualifying cases to Day 8 <code>forRefund</code>. Runs 100% in your browser — drafts only, never auto-sent.</p>
+  </header>
+
+  <main id="main" class="container">
+    <div id="status" role="status" aria-live="polite"></div>
+
+    <section class="panel" aria-labelledby="h-input">
+      <h2 id="h-input">1. Load Day 6 orders (<code>orders-output.json</code> → <code>forSupport</code>)</h2>
+      <p class="hint">Paste or upload Day 6 <code>orders-output.json</code> (or a bare <code>forSupport</code> array, max 500 KB), click <strong>Load sample</strong>, or add an order line manually.</p>
+      <label for="input-json">Option A — paste JSON or upload file</label>
+      <textarea id="input-json" spellcheck="false" placeholder='{"forSupport":[{"orderId":"SO-20261216-001","customerName":"Ada Buyer","sku":"prompts-pack","qty":2,"total":84.15,"lineTotal":43.98,"status":"draft","paymentStatus":"unpaid — no real payment taken","shippingMethod":"standard","orderDate":"2026-12-16"}]}'></textarea>
+      <div class="row">
+        <button type="button" id="btn-load-json" class="ghost">Load pasted JSON</button>
+        <label for="input-file" class="hint" style="margin:0">or choose file:</label>
+        <input type="file" id="input-file" accept=".json,application/json" style="width:auto;max-width:100%">
+        <button type="button" id="btn-sample">Load sample (Day 6 orders)</button>
+      </div>
+
+      <h3>Option B — add an order line by hand</h3>
+      <form id="manual-order-form" autocomplete="off" novalidate>
+        <div class="grid">
+          <div><label for="m-order-id">Order ID *</label><input id="m-order-id" maxlength="60" placeholder="SO-20261222-001"></div>
+          <div><label for="m-customer">Customer name *</label><input id="m-customer" maxlength="100" placeholder="Jordan Lee"></div>
+          <div><label for="m-sku">SKU *</label><input id="m-sku" maxlength="80" placeholder="prompts-pack"></div>
+          <div><label for="m-qty">Qty *</label><input id="m-qty" inputmode="numeric" maxlength="6" value="1"></div>
+          <div><label for="m-total">Order total ($) *</label><input id="m-total" inputmode="decimal" maxlength="12" placeholder="84.15"></div>
+          <div><label for="m-shipping">Shipping method</label><input id="m-shipping" maxlength="40" value="standard"></div>
+          <div><label for="m-date">Order date</label><input id="m-date" maxlength="20" placeholder="2026-12-22"></div>
+        </div>
+        <div class="row"><button type="submit" class="ghost">Add order line</button></div>
+      </form>
+
+      <h3>Loaded order lines <span id="orders-count" class="hint">(0 loaded)</span></h3>
+      <div id="orders-table-wrap" class="tablewrap"><p class="hint">No orders loaded yet. Click "Load sample (Day 6 orders)" to start.</p></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-ticket">
+      <h2 id="h-ticket">2. New support ticket &amp; reply draft</h2>
+      <form id="ticket-form" autocomplete="off" novalidate>
+        <div class="grid">
+          <div style="grid-column:1 / -1">
+            <label for="t-order">Order line *</label>
+            <select id="t-order"></select>
+          </div>
+          <div>
+            <label for="t-category">Category *</label>
+            <select id="t-category"></select>
+          </div>
+          <div>
+            <label for="t-channel">Channel *</label>
+            <select id="t-channel"></select>
+          </div>
+          <div>
+            <label for="t-priority">Priority &amp; SLA *</label>
+            <select id="t-priority"></select>
+          </div>
+          <div>
+            <label for="t-tone">Reply tone *</label>
+            <select id="t-tone"></select>
+          </div>
+          <div>
+            <label for="t-amount">Amount requested ($) <span class="hint">(optional, ≤ order total)</span></label>
+            <input id="t-amount" inputmode="decimal" maxlength="12" placeholder="0.00">
+          </div>
+          <div>
+            <label for="t-hours-open">Hours since created <span class="hint">(0 = now; for backdating/SLA tests)</span></label>
+            <input id="t-hours-open" inputmode="decimal" maxlength="8" value="0">
+          </div>
+          <div>
+            <label for="t-first-response">First-response hours <span class="hint">(optional)</span></label>
+            <input id="t-first-response" inputmode="decimal" maxlength="8" placeholder="auto on resolve">
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="t-escalate">
+          <span>Escalate to Day 8 Refund / Reputation Agent (<code>forRefund</code>)</span>
+        </label>
+
+        <label for="t-message">Customer message * <span class="hint">(max 2,000 characters)</span></label>
+        <textarea id="t-message" maxlength="2000" placeholder="Paste or summarize what the customer wrote..."></textarea>
+        <div id="msg-counter" class="char-counter">0 / 2,000</div>
+
+        <div class="spread" style="margin-top:1rem">
+          <h3 style="margin:0">Reply draft</h3>
+          <span class="draftbadge">DRAFT — never auto-sent</span>
+        </div>
+        <div id="sla-preview" class="hint" style="margin:.35rem 0"></div>
+        <textarea id="reply-draft" maxlength="4000" aria-label="Editable reply draft"></textarea>
+        <div class="row" style="margin-top:.5rem">
+          <button type="button" id="btn-regen-draft" class="ghost small">Regenerate draft from template</button>
+          <button type="button" id="btn-copy-draft" class="ghost small">Copy draft</button>
+        </div>
+
+        <div id="risky-flags-box" class="flags" hidden>
+          <h4>Risky-promise policy warnings</h4>
+          <p class="hint" style="margin:0 0 .35rem">Review before sending manually. Do not promise refunds, credits, or delivery guarantees beyond policy.</p>
+          <ul id="risky-flags-list"></ul>
+        </div>
+
+        <div class="row">
+          <button type="submit" id="btn-log-ticket">Log support ticket</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="h-summary">
+      <h2 id="h-summary">3. Support summary &amp; Day 8 escalation hand-off</h2>
+      <div class="kpis" id="kpi-cards"></div>
+      <h3>Tickets by category</h3>
+      <div id="category-breakdown" class="cat-grid"></div>
+      <h3>Hand-off to Day 8 Refund / Reputation Agent (<code>forRefund</code>)</h3>
+      <p class="hint">Tickets flagged for return/refund, damage, wrong item, or with <code>amountRequested &gt; 0</code>. Every amount is strictly validated <code>≤ order total</code>.</p>
+      <div id="for-refund-wrap" class="tablewrap"><p class="hint">No tickets escalated to <code>forRefund</code> yet.</p></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-log">
+      <div class="spread">
+        <h2 id="h-log" style="margin:0">4. Ticket log &amp; exports</h2>
+        <span class="hint">Saved locally (last 20 tickets)</span>
+      </div>
+      <div class="row">
+        <button type="button" id="btn-dl-json">Download support-output.json</button>
+        <button type="button" id="btn-copy-json" class="ghost">Copy JSON</button>
+        <button type="button" id="btn-dl-csv" class="ghost">Download CSV</button>
+        <button type="button" id="btn-dl-md" class="ghost">Download Markdown</button>
+        <button type="button" id="btn-copy-md" class="ghost">Copy Markdown</button>
+        <button type="button" id="btn-clear" class="danger">Clear saved</button>
+      </div>
+      <div id="ticket-log" style="margin-top:1rem"><p class="hint">No tickets logged yet.</p></div>
+    </section>
+
+    <section class="panel" id="data-card" aria-labelledby="h-datacard">
+      <h2 id="h-datacard">Data card</h2>
+      <div class="tablewrap">
+        <table>
+          <tbody>
+            <tr><th>Module</th><td>Day 7 — Customer Support Agent (<code>ai-commerce-support-agent</code>) · CREIGNIFICENT AI OS</td></tr>
+            <tr><th>Inputs (Day 6)</th><td><code>orders-output.json</code> → <code>forSupport[{orderId, customerName, sku, qty, total, lineTotal, status, paymentStatus, shippingMethod, orderDate}]</code> (bare array or manual order lines also accepted; 500 KB max).</td></tr>
+            <tr><th>Outputs (Day 7 → 8 &amp; 9)</th><td><code>support-output.json</code> with <code>tickets[]</code>, <code>forRefund[{ticketId, orderId, sku, qty, amountRequested, reason}]</code> for Day 8 Refund / Reputation Agent, and <code>forKpi{tickets, open, waiting, resolved, overdue, escalatedCount, avgFirstResponseHours}</code> for Day 9 KPI Agent; plus formula-neutralized CSV and Markdown.</td></tr>
+            <tr><th>Privacy &amp; storage</th><td>Runs 100% locally in your browser. Zero network calls (<code>connect-src 'none'</code>). Orders and the last 20 tickets are stored only in <code>localStorage</code> (<code>aic-support-agent-v1</code>). Day 6 <code>forSupport</code> omits customer emails. Use <strong>Clear saved</strong> to erase.</td></tr>
+            <tr><th>Non-goals</th><td>Drafts only — never auto-sends emails/messages, never issues refunds or store credit, never connects to external helpdesks or LLMs, and is not legal advice.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Sponsored by CREIGNIFICENT LLC</strong> · Autonomous AI Commerce (CREIGNIFICENT AI OS) · Day 7 — Customer Support Agent</p>
+    <p>Static HTML · No API keys · Drafts only, never auto-sent · MIT License</p>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =====================================================================
+         CONFIG — All adjustable settings in one place
+         ===================================================================== */
+      const CONFIG = {
+        moduleName: "Customer Support Agent v1.0.0",
+        sponsor: "CREIGNIFICENT LLC",
+        brandName: "CREIGNIFICENT Store Support",
+        currency: "USD",
+        storageKey: "aic-support-agent-v1",
+        ticketIdPrefix: "SUP",
+        draftStatusLabel: "DRAFT — never auto-sent",
+        maxInputBytes: 500 * 1024,
+        maxOrdersLoaded: 100,
+        maxMessageChars: 2000,
+        maxReplyChars: 4000,
+        maxSavedTickets: 20,
+        returnWindowDays: 30,
+        maxPolicyCompensationUsd: 25,
+        slaHours: {
+          urgent: 2,
+          high: 4,
+          normal: 24,
+          low: 48
+        },
+        categories: [
+          { id: "where-is-my-order", label: "Where is my order" },
+          { id: "damaged", label: "Damaged item" },
+          { id: "wrong-item", label: "Wrong item received" },
+          { id: "return-refund", label: "Return / refund request" },
+          { id: "billing", label: "Billing question" },
+          { id: "other", label: "Other" }
+        ],
+        channels: [
+          { id: "email", label: "Email" },
+          { id: "chat", label: "Live chat" },
+          { id: "social", label: "Social DM" },
+          { id: "phone", label: "Phone" },
+          { id: "web-form", label: "Web form" }
+        ],
+        priorities: [
+          { id: "low", label: "Low (48h SLA)" },
+          { id: "normal", label: "Normal (24h SLA)" },
+          { id: "high", label: "High (4h SLA)" },
+          { id: "urgent", label: "Urgent (2h SLA)" }
+        ],
+        tones: [
+          { id: "warm", label: "Warm & empathetic" },
+          { id: "concise", label: "Concise & direct" },
+          { id: "formal", label: "Formal & structured" }
+        ],
+        autoEscalateCategories: ["return-refund", "damaged", "wrong-item"],
+        riskyPromiseRules: [
+          {
+            id: "unconditional-refund",
+            label: "Unconditional or instant refund guarantee (requires Day 8 refund review)",
+            pattern: /\b(guarantee(?:d|s)?\s+(?:a\s+)?(?:full\s+)?refund|instant\s+(?:full\s+)?refund|full\s+refund\s+(?:guaranteed|no\s+questions\s+asked|right\s+now|immediately)|cash\s*back\s+guarantee|refund\s+has\s+been\s+issued|we\s+have\s+refunded\s+your)\b/i
+          },
+          {
+            id: "guaranteed-delivery",
+            label: "Guaranteed delivery date or carrier arrival promise",
+            pattern: /\b(guarantee(?:d|s)?\s+(?:to\s+)?(?:arrive|deliver|delivery)|100%\s+(?:delivered|arrive)|will\s+definitely\s+arrive\s+(?:by|tomorrow|on))\b/i
+          },
+          {
+            id: "unauthorized-waiver",
+            label: "Unauthorized discount, freebie, or return-policy waiver",
+            pattern: /\b(keep\s+the\s+item\s+(?:for\s+)?free|waiv(?:e|ing)\s+(?:our\s+|the\s+)?return\s+(?:policy|rules|window)|free\s+replacement\s+without\s+return|unlimited\s+(?:credit|discount)|(?:50|60|70|80|90|100)%\s+off\s+next)\b/i
+          },
+          {
+            id: "legal-safety-admission",
+            label: "Legal, liability, medical, or safety admission",
+            pattern: /\b(we\s+admit\s+(?:fault|liability|negligence)|legally\s+liable|medical\s+(?:advice|cure|safe)|guaranteed\s+100%\s+safe|our\s+product\s+caused\s+injury)\b/i
+          }
+        ],
+        templates: {
+          "where-is-my-order": {
+            warm: "Hi {customerName},\n\nThanks for reaching out to {brandName} about order {orderId} ({qty} x {sku}, placed on {orderDate} via {shippingMethod}).\n\nWe are checking the latest fulfillment status for your order right now and will follow up with an update within our {slaHours}-hour window. Please note that shipping timelines depend on the carrier once dispatched.\n\nThank you for your patience,\n{brandName}",
+            concise: "Hi {customerName},\n\nWe received your status check for order {orderId} ({qty} x {sku}, {shippingMethod}, ordered {orderDate}). We are verifying dispatch details and will update you within {slaHours} hours.\n\n— {brandName}",
+            formal: "Dear {customerName},\n\nThank you for contacting {brandName} regarding order {orderId} (item: {sku}, quantity: {qty}, shipping method: {shippingMethod}, order date: {orderDate}).\n\nOur team is reviewing the shipment status and will provide a confirmed tracking update within {slaHours} hours.\n\nSincerely,\n{brandName}"
+          },
+          "damaged": {
+            warm: "Hi {customerName},\n\nI am sorry to hear that your item from order {orderId} ({qty} x {sku}, line total {lineTotal}) arrived damaged. That is not the experience we want for you.\n\nCould you reply with a quick photo of the item and packaging? Once we review it, our refund and replacement team will process the next steps under our {returnWindowDays}-day policy.\n\nBest regards,\n{brandName}",
+            concise: "Hi {customerName},\n\nSorry your order {orderId} ({qty} x {sku}) arrived damaged. Please share a photo of the damage so our review team can evaluate a replacement or refund under our {returnWindowDays}-day policy.\n\n— {brandName}",
+            formal: "Dear {customerName},\n\nWe regret that order {orderId} ({qty} x {sku}, order total {total}) arrived in damaged condition. Please provide photographs of the item and outer packaging so our refund review team can assess eligibility under our {returnWindowDays}-day policy.\n\nSincerely,\n{brandName}"
+          },
+          "wrong-item": {
+            warm: "Hi {customerName},\n\nThanks for letting us know about the wrong item on order {orderId} (expected {qty} x {sku}, ordered {orderDate}). We apologize for the mix-up!\n\nPlease reply with the item name or photo of what you received so our team can verify the discrepancy and arrange the proper resolution under our {returnWindowDays}-day policy.\n\nWarmly,\n{brandName}",
+            concise: "Hi {customerName},\n\nSorry about the wrong item on order {orderId} (expected {qty} x {sku}). Please send a quick photo of what arrived so we can review and escalate the correction.\n\n— {brandName}",
+            formal: "Dear {customerName},\n\nThank you for reporting an item discrepancy on order {orderId} (expected SKU: {sku}, quantity: {qty}). Please submit a photograph of the item received so our fulfillment and refund team can verify and resolve the issue per our {returnWindowDays}-day policy.\n\nSincerely,\n{brandName}"
+          },
+          "return-refund": {
+            warm: "Hi {customerName},\n\nWe received your return/refund request for order {orderId} ({qty} x {sku}, order total {total}, placed {orderDate}).\n\nYour request has been logged for review under our {returnWindowDays}-day return policy. Our refund team will confirm eligibility and next steps within {slaHours} hours.\n\nBest,\n{brandName}",
+            concise: "Hi {customerName},\n\nYour return/refund request for order {orderId} ({qty} x {sku}, total {total}) is logged for review under our {returnWindowDays}-day policy. We will confirm eligibility within {slaHours} hours.\n\n— {brandName}",
+            formal: "Dear {customerName},\n\nWe acknowledge receipt of your return and refund inquiry for order {orderId} (SKU: {sku}, quantity: {qty}, order total: {total}). Your case has been escalated for policy review under our {returnWindowDays}-day return terms, and we will respond within {slaHours} hours.\n\nSincerely,\n{brandName}"
+          },
+          "billing": {
+            warm: "Hi {customerName},\n\nThanks for reaching out about billing on order {orderId} (order total {total}, current payment status: {paymentStatus}).\n\nWe are reviewing the invoice details for {qty} x {sku} and will follow up within {slaHours} hours with a clear breakdown.\n\nBest regards,\n{brandName}",
+            concise: "Hi {customerName},\n\nWe are reviewing your billing question for order {orderId} (total {total}, status: {paymentStatus}) and will reply with details within {slaHours} hours.\n\n— {brandName}",
+            formal: "Dear {customerName},\n\nThank you for contacting {brandName} regarding billing for order {orderId} (order total: {total}, payment status: {paymentStatus}). Our team is auditing the order summary and will provide a written response within {slaHours} hours.\n\nSincerely,\n{brandName}"
+          },
+          "other": {
+            warm: "Hi {customerName},\n\nThanks for contacting {brandName} regarding order {orderId} ({qty} x {sku}). We received your message and will get back to you within {slaHours} hours.\n\nBest,\n{brandName}",
+            concise: "Hi {customerName},\n\nWe received your message about order {orderId} ({qty} x {sku}) and will reply within {slaHours} hours.\n\n— {brandName}",
+            formal: "Dear {customerName},\n\nThank you for contacting {brandName} concerning order {orderId} (SKU: {sku}, quantity: {qty}). Your inquiry has been logged and will be addressed within {slaHours} hours.\n\nSincerely,\n{brandName}"
+          }
+        },
+        sampleOrdersOutput: {
+          forSupport: [
+            {
+              orderId: "SO-20261216-003",
+              customerName: "Cy Corp",
+              sku: "daily-automation-report",
+              qty: 8,
+              total: 117.98,
+              lineTotal: 110,
+              status: "draft",
+              paymentStatus: "unpaid — no real payment taken",
+              shippingMethod: "standard",
+              orderDate: "2026-12-16"
+            },
+            {
+              orderId: "SO-20261216-002",
+              customerName: "Ben",
+              sku: "ai-tools-for-small-business-templates-templates",
+              qty: 1,
+              total: 46.74,
+              lineTotal: 37,
+              status: "draft",
+              paymentStatus: "unpaid — no real payment taken",
+              shippingMethod: "express",
+              orderDate: "2026-12-16"
+            },
+            {
+              orderId: "SO-20261216-001",
+              customerName: "Ada Buyer",
+              sku: "prompts-pack-for-ai-tools-for-small-business",
+              qty: 2,
+              total: 84.15,
+              lineTotal: 43.98,
+              status: "draft",
+              paymentStatus: "unpaid — no real payment taken",
+              shippingMethod: "standard",
+              orderDate: "2026-12-16"
+            },
+            {
+              orderId: "SO-20261216-001",
+              customerName: "Ada Buyer",
+              sku: "ai-tools-for-small-business-templates-templates",
+              qty: 1,
+              total: 84.15,
+              lineTotal: 37,
+              status: "draft",
+              paymentStatus: "unpaid — no real payment taken",
+              shippingMethod: "standard",
+              orderDate: "2026-12-16"
+            }
+          ]
+        }
+      };
+
+      /* =====================================================================
+         State & DOM helpers (strictly textContent — zero innerHTML)
+         ===================================================================== */
+      const state = {
+        orders: [],
+        tickets: [],
+        seqCounter: 0
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (v === undefined || v === null || v === false) continue;
+            if (k === "class") node.className = String(v);
+            else if (k === "text") node.textContent = String(v);
+            else node.setAttribute(k, String(v));
+          }
+        }
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function setStatus(msg, isError) {
+        const st = $("status");
+        st.textContent = msg || "";
+        if (isError) st.classList.add("err");
+        else st.classList.remove("err");
+      }
+
+      function round2(n) {
+        return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+      }
+
+      function fmtMoney(n) {
+        const num = Number(n);
+        if (!Number.isFinite(num)) return "$0.00";
+        return "$" + round2(num).toFixed(2);
+      }
+
+      function byteLength(str) {
+        if (typeof TextEncoder !== "undefined") {
+          return new TextEncoder().encode(String(str)).length;
+        }
+        return String(str).length * 2;
+      }
+
+      function cleanStr(val, maxLen) {
+        return String(val === undefined || val === null ? "" : val).trim().slice(0, maxLen || 200);
+      }
+
+      function todayStamp(d) {
+        const dt = d || new Date();
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, "0");
+        const day = String(dt.getDate()).padStart(2, "0");
+        return "" + y + m + day;
+      }
+
+      function nextTicketId(nowDate) {
+        const stamp = todayStamp(nowDate);
+        const prefix = CONFIG.ticketIdPrefix + "-" + stamp + "-";
+        let maxN = state.seqCounter;
+        for (const t of state.tickets) {
+          if (typeof t.ticketId === "string" && t.ticketId.startsWith(prefix)) {
+            const n = parseInt(t.ticketId.slice(prefix.length), 10);
+            if (Number.isFinite(n) && n > maxN) maxN = n;
+          }
+        }
+        state.seqCounter = maxN + 1;
+        return prefix + String(state.seqCounter).padStart(3, "0");
+      }
+
+      /* =====================================================================
+         Validation & Parsing
+         ===================================================================== */
+      function normalizeOrderLine(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const orderId = cleanStr(raw.orderId, 80);
+        const customerName = cleanStr(raw.customerName, 120);
+        const sku = cleanStr(raw.sku, 100);
+        const qty = Number(raw.qty);
+        const total = Number(raw.total);
+        const lineTotal = raw.lineTotal !== undefined && raw.lineTotal !== "" ? Number(raw.lineTotal) : total;
+        if (!orderId || !customerName || !sku) return null;
+        if (!Number.isInteger(qty) || qty < 1 || qty > 100000) return null;
+        if (!Number.isFinite(total) || total < 0 || total > 10000000) return null;
+        const safeLineTotal = Number.isFinite(lineTotal) && lineTotal >= 0 ? round2(lineTotal) : round2(total);
+        return {
+          orderId,
+          customerName,
+          sku,
+          qty,
+          total: round2(total),
+          lineTotal: safeLineTotal,
+          status: cleanStr(raw.status || "draft", 40),
+          paymentStatus: cleanStr(raw.paymentStatus || "unpaid — no real payment taken", 80),
+          shippingMethod: cleanStr(raw.shippingMethod || "standard", 40),
+          orderDate: cleanStr(raw.orderDate || new Date().toISOString().slice(0, 10), 30)
+        };
+      }
+
+      function parseOrdersJson(text) {
+        if (typeof text !== "string" || !text.trim()) {
+          return { ok: false, error: "Paste Day 6 orders-output.json or a forSupport array first." };
+        }
+        if (byteLength(text) > CONFIG.maxInputBytes) {
+          return { ok: false, error: "Input exceeds the 500 KB limit (" + Math.round(byteLength(text) / 1024) + " KB)." };
+        }
+        let parsed;
+        try {
+          parsed = JSON.parse(text);
+        } catch (err) {
+          return { ok: false, error: "Invalid JSON: " + (err && err.message ? err.message : "parse error") };
+        }
+        let rows = null;
+        if (Array.isArray(parsed)) {
+          rows = parsed;
+        } else if (parsed && Array.isArray(parsed.forSupport)) {
+          rows = parsed.forSupport;
+        } else if (parsed && Array.isArray(parsed.orders)) {
+          rows = [];
+          for (const o of parsed.orders) {
+            if (!o || !Array.isArray(o.lines)) continue;
+            for (const ln of o.lines) {
+              rows.push({
+                orderId: o.orderId,
+                customerName: o.customer && o.customer.name,
+                sku: ln.sku,
+                qty: ln.qty,
+                total: o.totals && o.totals.grandTotal,
+                lineTotal: ln.lineTotal,
+                status: o.status,
+                paymentStatus: o.paymentStatus,
+                shippingMethod: o.shipping && o.shipping.method,
+                orderDate: o.date
+              });
+            }
+          }
+        }
+        if (!rows || !rows.length) {
+          return { ok: false, error: "No forSupport order lines found in JSON." };
+        }
+        const cleaned = [];
+        for (const r of rows) {
+          if (cleaned.length >= CONFIG.maxOrdersLoaded) break;
+          const norm = normalizeOrderLine(r);
+          if (norm) cleaned.push(norm);
+        }
+        if (!cleaned.length) {
+          return { ok: false, error: "No valid order lines found (need orderId, customerName, sku, integer qty >= 1, numeric total >= 0)." };
+        }
+        return { ok: true, orders: cleaned };
+      }
+
+      /* =====================================================================
+         Reply Template Interpolation & Risky-Promise Policy Scanner
+         ===================================================================== */
+      function buildReplyDraft(order, category, tone, priority) {
+        const catTemplates = CONFIG.templates[category] || CONFIG.templates.other;
+        const tpl = catTemplates[tone] || catTemplates.warm;
+        const sla = CONFIG.slaHours[priority] || CONFIG.slaHours.normal;
+        const vars = {
+          customerName: order ? order.customerName : "Customer",
+          orderId: order ? order.orderId : "N/A",
+          sku: order ? order.sku : "item",
+          qty: order ? String(order.qty) : "1",
+          total: order ? fmtMoney(order.total) : "$0.00",
+          lineTotal: order ? fmtMoney(order.lineTotal) : "$0.00",
+          shippingMethod: order ? order.shippingMethod : "standard",
+          orderDate: order ? order.orderDate : "recent order",
+          paymentStatus: order ? order.paymentStatus : "unpaid",
+          returnWindowDays: String(CONFIG.returnWindowDays),
+          brandName: CONFIG.brandName,
+          slaHours: String(sla)
+        };
+        return tpl.replace(/\{([a-zA-Z0-9_]+)\}/g, (m, key) => (
+          Object.prototype.hasOwnProperty.call(vars, key) ? vars[key] : m
+        ));
+      }
+
+      function scanRiskyPromises(customerMessage, replyDraft) {
+        const flags = [];
+        const seen = new Set();
+        const sources = [
+          { name: "reply draft", text: String(replyDraft || "") },
+          { name: "customer message", text: String(customerMessage || "") }
+        ];
+
+        for (const src of sources) {
+          if (!src.text.trim()) continue;
+          for (const rule of CONFIG.riskyPromiseRules) {
+            if (rule.pattern.test(src.text)) {
+              const key = rule.id + ":" + src.name;
+              if (!seen.has(key)) {
+                seen.add(key);
+                flags.push({
+                  id: rule.id,
+                  source: src.name,
+                  message: rule.label + " (in " + src.name + ")"
+                });
+              }
+            }
+          }
+          // Check dollar promises exceeding CONFIG.maxPolicyCompensationUsd in reply draft
+          if (src.name === "reply draft") {
+            const dollarRegex = /(?:\$\s*([0-9]+(?:\.[0-9]{1,2})?)|([0-9]+(?:\.[0-9]{1,2})?)\s*(?:USD|dollars?))\s*(?:credit|compensation|goodwill|voucher|gift\s*card|refund|cashback|discount)/gi;
+            const revDollarRegex = /(?:credit|compensation|goodwill|voucher|gift\s*card|refund|cashback|discount)\s*(?:of|for|up\s+to)?\s*(?:\$\s*([0-9]+(?:\.[0-9]{1,2})?)|([0-9]+(?:\.[0-9]{1,2})?)\s*(?:USD|dollars?))/gi;
+            for (const rx of [dollarRegex, revDollarRegex]) {
+              let match;
+              while ((match = rx.exec(src.text)) !== null) {
+                const amt = parseFloat(match[1] || match[2]);
+                if (Number.isFinite(amt) && amt > CONFIG.maxPolicyCompensationUsd) {
+                  const key = "over-policy-cap:" + amt;
+                  if (!seen.has(key)) {
+                    seen.add(key);
+                    flags.push({
+                      id: "over-policy-cap",
+                      source: src.name,
+                      message: "Compensation/refund amount " + fmtMoney(amt) + " exceeds CONFIG policy limit (" + fmtMoney(CONFIG.maxPolicyCompensationUsd) + ") (in reply draft)"
+                    });
+                  }
+                }
+              }
+            }
+          }
+        }
+        return flags;
+      }
+
+      /* =====================================================================
+         SLA & Overdue Computation
+         ===================================================================== */
+      function computeSla(createdAtIso, priority, status, nowMs) {
+        const slaTargetHours = CONFIG.slaHours[priority] || CONFIG.slaHours.normal;
+        const createdMs = Date.parse(createdAtIso);
+        const safeCreated = Number.isFinite(createdMs) ? createdMs : (nowMs || Date.now());
+        const dueMs = safeCreated + slaTargetHours * 3600 * 1000;
+        const refNow = nowMs !== undefined ? nowMs : Date.now();
+        const overdue = status !== "resolved" && refNow > dueMs;
+        return {
+          slaTargetHours,
+          slaDueAt: new Date(dueMs).toISOString(),
+          overdue
+        };
+      }
+
+      function refreshTicketOverdue(nowMs) {
+        const ref = nowMs !== undefined ? nowMs : Date.now();
+        for (const t of state.tickets) {
+          const sla = computeSla(t.createdAt, t.priority, t.status, ref);
+          t.slaTargetHours = sla.slaTargetHours;
+          t.slaDueAt = sla.slaDueAt;
+          t.overdue = sla.overdue;
+        }
+      }
+
+      /* =====================================================================
+         Build Output Payloads (support-output.json, CSV, Markdown)
+         ===================================================================== */
+      function buildSummaryAndExports(nowMs) {
+        refreshTicketOverdue(nowMs);
+        const byCategory = {};
+        for (const c of CONFIG.categories) byCategory[c.id] = 0;
+
+        let open = 0, waiting = 0, resolved = 0, overdue = 0;
+        const firstResponseVals = [];
+        const forRefund = [];
+
+        for (const t of state.tickets) {
+          if (t.status === "open") open++;
+          else if (t.status === "waiting") waiting++;
+          else if (t.status === "resolved") resolved++;
+          if (t.overdue) overdue++;
+          if (Object.prototype.hasOwnProperty.call(byCategory, t.category)) {
+            byCategory[t.category]++;
+          } else {
+            byCategory[t.category] = (byCategory[t.category] || 0) + 1;
+          }
+          if (typeof t.firstResponseHours === "number" && Number.isFinite(t.firstResponseHours)) {
+            firstResponseVals.push(t.firstResponseHours);
+          }
+          if (t.escalateToRefund) {
+            const clampedAmt = Math.min(
+              Math.max(0, round2(Number(t.amountRequested) || 0)),
+              round2(Number(t.orderTotal) || 0)
+            );
+            forRefund.push({
+              ticketId: t.ticketId,
+              orderId: t.orderId,
+              sku: t.sku,
+              qty: t.qty,
+              amountRequested: clampedAmt,
+              reason: t.escalationReason || t.category
+            });
+          }
+        }
+
+        const avgFirstResponseHours = firstResponseVals.length
+          ? round2(firstResponseVals.reduce((a, b) => a + b, 0) / firstResponseVals.length)
+          : null;
+
+        const summary = {
+          total: state.tickets.length,
+          open,
+          waiting,
+          resolved,
+          overdue,
+          escalatedCount: forRefund.length,
+          avgFirstResponseHours,
+          byCategory
+        };
+
+        const forKpi = {
+          tickets: state.tickets.length,
+          open,
+          waiting,
+          resolved,
+          overdue,
+          escalatedCount: forRefund.length,
+          avgFirstResponseHours
+        };
+
+        return {
+          module: CONFIG.moduleName,
+          generatedAt: new Date(nowMs !== undefined ? nowMs : Date.now()).toISOString(),
+          sponsor: CONFIG.sponsor,
+          summary,
+          tickets: state.tickets.map((t) => ({ ...t })),
+          forRefund,
+          forKpi
+        };
+      }
+
+      function csvCell(val) {
+        let s = String(val === undefined || val === null ? "" : val);
+        if (/^[=+\-@\t\r]/.test(s)) {
+          s = "'" + s;
+        }
+        if (/[",\n\r]/.test(s)) {
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      }
+
+      function buildCsv(payload) {
+        const headers = [
+          "ticketId", "createdAt", "status", "overdue", "slaTargetHours", "slaDueAt",
+          "firstResponseHours", "orderId", "customerName", "sku", "qty", "orderTotal",
+          "category", "channel", "priority", "tone", "escalateToRefund", "amountRequested",
+          "riskyFlagCount", "customerMessage", "replyDraft"
+        ];
+        const lines = [headers.join(",")];
+        for (const t of payload.tickets) {
+          lines.push([
+            t.ticketId, t.createdAt, t.status, t.overdue, t.slaTargetHours, t.slaDueAt,
+            t.firstResponseHours === null || t.firstResponseHours === undefined ? "" : t.firstResponseHours,
+            t.orderId, t.customerName, t.sku, t.qty, t.orderTotal,
+            t.category, t.channel, t.priority, t.tone, t.escalateToRefund, t.amountRequested,
+            (t.riskyFlags || []).length, t.customerMessage, t.replyDraft
+          ].map(csvCell).join(","));
+        }
+        return lines.join("\n");
+      }
+
+      function buildMarkdown(payload) {
+        const s = payload.summary;
+        const fence = String.fromCharCode(96, 96, 96);
+        const tick = String.fromCharCode(96);
+        const lines = [
+          "# Customer Support Export — " + payload.module,
+          "",
+          "- **Sponsor:** " + payload.sponsor,
+          "- **Generated:** " + payload.generatedAt,
+          "- **Totals:** " + s.total + " tickets (" + s.open + " open · " + s.waiting + " waiting · " + s.resolved + " resolved · " + s.overdue + " overdue · " + s.escalatedCount + " escalated to forRefund)",
+          "- **Avg first response:** " + (s.avgFirstResponseHours === null ? "N/A" : s.avgFirstResponseHours + "h"),
+          "",
+          "## Tickets",
+          ""
+        ];
+        if (!payload.tickets.length) {
+          lines.push("_No tickets logged._");
+        } else {
+          for (const t of payload.tickets) {
+            lines.push("### " + t.ticketId + " — " + t.orderId + " (" + t.customerName + ")");
+            lines.push("- **Status:** " + t.status + (t.overdue ? " (OVERDUE)" : "") + " · **Priority:** " + t.priority + " (SLA " + t.slaTargetHours + "h, due " + t.slaDueAt + ")");
+            lines.push("- **Category:** " + t.category + " · **Channel:** " + t.channel + " · **SKU:** " + t.sku + " × " + t.qty + " (Order total: " + fmtMoney(t.orderTotal) + ")");
+            lines.push("- **Escalated to forRefund:** " + (t.escalateToRefund ? "Yes (" + fmtMoney(t.amountRequested) + ")" : "No"));
+            if (t.riskyFlags && t.riskyFlags.length) {
+              lines.push("- **Risky-promise flags:** " + t.riskyFlags.map((f) => f.message).join("; "));
+            }
+            lines.push("- **Customer message:** " + t.customerMessage.replace(/\r?\n/g, " "));
+            lines.push("- **Reply draft (" + CONFIG.draftStatusLabel + "):**");
+            lines.push("");
+            lines.push(fence + "text");
+            lines.push(t.replyDraft);
+            lines.push(fence);
+            lines.push("");
+          }
+        }
+        lines.push("## Hand-off to Day 8 (" + tick + "forRefund" + tick + ")");
+        lines.push("");
+        if (!payload.forRefund.length) {
+          lines.push("_None._");
+        } else {
+          lines.push("| Ticket ID | Order ID | SKU | Qty | Amount Requested | Reason |");
+          lines.push("|---|---|---|---:|---:|---|");
+          for (const r of payload.forRefund) {
+            lines.push("| " + r.ticketId + " | " + r.orderId + " | " + r.sku + " | " + r.qty + " | " + fmtMoney(r.amountRequested) + " | " + r.reason + " |");
+          }
+        }
+        return lines.join("\n");
+      }
+
+      /* =====================================================================
+         Persistence (localStorage — capped at 20 tickets)
+         ===================================================================== */
+      function saveState() {
+        try {
+          if (state.tickets.length > CONFIG.maxSavedTickets) {
+            state.tickets = state.tickets.slice(0, CONFIG.maxSavedTickets);
+          }
+          localStorage.setItem(CONFIG.storageKey, JSON.stringify({
+            orders: state.orders.slice(0, CONFIG.maxOrdersLoaded),
+            tickets: state.tickets.slice(0, CONFIG.maxSavedTickets),
+            seqCounter: state.seqCounter
+          }));
+        } catch (_err) {
+          // Ignore storage quota or private mode errors gracefully
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(CONFIG.storageKey);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.orders)) {
+            state.orders = parsed.orders.map(normalizeOrderLine).filter(Boolean).slice(0, CONFIG.maxOrdersLoaded);
+          }
+          if (parsed && Array.isArray(parsed.tickets)) {
+            state.tickets = parsed.tickets.slice(0, CONFIG.maxSavedTickets);
+          }
+          if (parsed && Number.isInteger(parsed.seqCounter)) {
+            state.seqCounter = parsed.seqCounter;
+          }
+        } catch (_err) {
+          // Ignore corrupt storage
+        }
+      }
+
+      /* =====================================================================
+         Rendering (strictly textContent / .value — zero innerHTML)
+         ===================================================================== */
+      function populateSelect(selectEl, items) {
+        clearNode(selectEl);
+        for (const item of items) {
+          const opt = el("option", { value: item.id }, item.label);
+          selectEl.appendChild(opt);
+        }
+      }
+
+      function renderOrders() {
+        $("orders-count").textContent = "(" + state.orders.length + " loaded)";
+        const wrap = $("orders-table-wrap");
+        clearNode(wrap);
+
+        const picker = $("t-order");
+        const prevIdx = picker.value;
+        clearNode(picker);
+
+        if (!state.orders.length) {
+          wrap.appendChild(el("p", { class: "hint" }, 'No orders loaded yet. Click "Load sample (Day 6 orders)" to start.'));
+          picker.appendChild(el("option", { value: "" }, "— Load Day 6 orders first —"));
+          return;
+        }
+
+        const table = el("table");
+        const thead = el("thead");
+        const hr = el("tr");
+        for (const [label, cls] of [
+          ["Order ID", ""], ["Customer", ""], ["SKU", ""], ["Qty", "num"],
+          ["Line Total", "num"], ["Order Total", "num"], ["Status", ""], ["Shipping", ""], ["Date", ""]
+        ]) {
+          hr.appendChild(el("th", cls ? { class: cls } : null, label));
+        }
+        thead.appendChild(hr);
+        table.appendChild(thead);
+
+        const tbody = el("tbody");
+        state.orders.forEach((o, idx) => {
+          const tr = el("tr");
+          tr.appendChild(el("td", null, o.orderId));
+          tr.appendChild(el("td", null, o.customerName));
+          tr.appendChild(el("td", null, o.sku));
+          tr.appendChild(el("td", { class: "num" }, String(o.qty)));
+          tr.appendChild(el("td", { class: "num" }, fmtMoney(o.lineTotal)));
+          tr.appendChild(el("td", { class: "num" }, fmtMoney(o.total)));
+          tr.appendChild(el("td", null, o.status));
+          tr.appendChild(el("td", null, o.shippingMethod));
+          tr.appendChild(el("td", null, o.orderDate));
+          tbody.appendChild(tr);
+
+          const optLabel = o.orderId + " · " + o.customerName + " · " + o.sku + " (" + o.qty + "×, " + fmtMoney(o.total) + ", " + o.status + ")";
+          picker.appendChild(el("option", { value: String(idx) }, optLabel));
+        });
+        table.appendChild(tbody);
+        wrap.appendChild(table);
+
+        if (prevIdx !== "" && Number(prevIdx) >= 0 && Number(prevIdx) < state.orders.length) {
+          picker.value = prevIdx;
+        } else {
+          picker.value = "0";
+        }
+      }
+
+      function getSelectedOrder() {
+        const idx = parseInt($("t-order").value, 10);
+        if (!Number.isInteger(idx) || idx < 0 || idx >= state.orders.length) return null;
+        return state.orders[idx];
+      }
+
+      function updateFormDraft(forceRegen) {
+        const order = getSelectedOrder();
+        const cat = $("t-category").value || "where-is-my-order";
+        const tone = $("t-tone").value || "warm";
+        const priority = $("t-priority").value || "normal";
+
+        if (forceRegen || !$("reply-draft").dataset.edited) {
+          $("reply-draft").value = buildReplyDraft(order, cat, tone, priority);
+          delete $("reply-draft").dataset.edited;
+        }
+        updateSlaPreview();
+        updateLiveFlags();
+      }
+
+      function updateSlaPreview() {
+        const priority = $("t-priority").value || "normal";
+        const hoursOpenRaw = parseFloat($("t-hours-open").value);
+        const hoursOpen = Number.isFinite(hoursOpenRaw) && hoursOpenRaw >= 0 ? Math.min(hoursOpenRaw, 720) : 0;
+        const createdMs = Date.now() - hoursOpen * 3600 * 1000;
+        const sla = computeSla(new Date(createdMs).toISOString(), priority, "open", Date.now());
+        const dueLocal = new Date(sla.slaDueAt).toLocaleString();
+        $("sla-preview").textContent = "SLA target: " + sla.slaTargetHours + "h · Due: " + dueLocal + " · Status: " + (sla.overdue ? "OVERDUE" : "On time");
+      }
+
+      function updateLiveFlags() {
+        const flags = scanRiskyPromises($("t-message").value, $("reply-draft").value);
+        const box = $("risky-flags-box");
+        const list = $("risky-flags-list");
+        clearNode(list);
+        if (!flags.length) {
+          box.hidden = true;
+          return;
+        }
+        box.hidden = false;
+        for (const f of flags) {
+          list.appendChild(el("li", null, f.message));
+        }
+      }
+
+      function syncAutoEscalate() {
+        const cat = $("t-category").value;
+        const amt = parseFloat($("t-amount").value);
+        const shouldEscalate = CONFIG.autoEscalateCategories.includes(cat) || (Number.isFinite(amt) && amt > 0);
+        $("t-escalate").checked = shouldEscalate;
+      }
+
+      function renderSummaryAndLog() {
+        const payload = buildSummaryAndExports();
+        const s = payload.summary;
+
+        // KPI cards
+        const kpiWrap = $("kpi-cards");
+        clearNode(kpiWrap);
+        const kpiDefs = [
+          ["Total tickets", String(s.total), "main"],
+          ["Open", String(s.open), ""],
+          ["Waiting", String(s.waiting), ""],
+          ["Resolved", String(s.resolved), ""],
+          ["Overdue", String(s.overdue), s.overdue > 0 ? "alert" : ""],
+          ["Escalated (forRefund)", String(s.escalatedCount), s.escalatedCount > 0 ? "main" : ""],
+          ["Avg 1st response", s.avgFirstResponseHours === null ? "—" : s.avgFirstResponseHours + "h", ""]
+        ];
+        for (const [k, v, cls] of kpiDefs) {
+          const card = el("div", { class: "kpi" + (cls ? " " + cls : "") });
+          card.appendChild(el("span", { class: "k" }, k));
+          card.appendChild(el("span", { class: "v" }, v));
+          kpiWrap.appendChild(card);
+        }
+
+        // Category breakdown
+        const catWrap = $("category-breakdown");
+        clearNode(catWrap);
+        for (const c of CONFIG.categories) {
+          const count = s.byCategory[c.id] || 0;
+          catWrap.appendChild(el("span", { class: "pill" + (count > 0 ? " info" : "") }, c.label + ": " + count));
+        }
+
+        // forRefund table
+        const refWrap = $("for-refund-wrap");
+        clearNode(refWrap);
+        if (!payload.forRefund.length) {
+          refWrap.appendChild(el("p", { class: "hint" }, "No tickets escalated to forRefund yet."));
+        } else {
+          const tbl = el("table");
+          const thead = el("thead");
+          const hr = el("tr");
+          for (const [lbl, cls] of [
+            ["Ticket ID", ""], ["Order ID", ""], ["SKU", ""], ["Qty", "num"], ["Amount Requested", "num"], ["Reason", ""]
+          ]) {
+            hr.appendChild(el("th", cls ? { class: cls } : null, lbl));
+          }
+          thead.appendChild(hr);
+          tbl.appendChild(thead);
+          const tbody = el("tbody");
+          for (const r of payload.forRefund) {
+            const tr = el("tr");
+            tr.appendChild(el("td", null, r.ticketId));
+            tr.appendChild(el("td", null, r.orderId));
+            tr.appendChild(el("td", null, r.sku));
+            tr.appendChild(el("td", { class: "num" }, String(r.qty)));
+            tr.appendChild(el("td", { class: "num" }, fmtMoney(r.amountRequested)));
+            tr.appendChild(el("td", null, r.reason));
+            tbody.appendChild(tr);
+          }
+          tbl.appendChild(tbody);
+          refWrap.appendChild(tbl);
+        }
+
+        // Ticket log
+        const logWrap = $("ticket-log");
+        clearNode(logWrap);
+        if (!state.tickets.length) {
+          logWrap.appendChild(el("p", { class: "hint" }, "No tickets logged yet."));
+          return;
+        }
+
+        state.tickets.forEach((t, idx) => {
+          const cardCls = "ticket-card" + (t.overdue ? " overdue" : (t.status === "resolved" ? " resolved" : ""));
+          const card = el("article", { class: cardCls, "data-ticket-id": t.ticketId });
+
+          const meta = el("div", { class: "ticket-meta" });
+          meta.appendChild(el("strong", null, t.ticketId));
+          meta.appendChild(el("span", { class: "pill info" }, t.orderId + " · " + t.customerName));
+          meta.appendChild(el("span", { class: "pill" }, t.category));
+          meta.appendChild(el("span", { class: "pill" }, t.channel));
+          meta.appendChild(el("span", { class: "pill" + (t.priority === "urgent" || t.priority === "high" ? " warn" : "") }, t.priority + " (" + t.slaTargetHours + "h)"));
+          if (t.overdue) {
+            meta.appendChild(el("span", { class: "pill bad" }, "OVERDUE"));
+          } else if (t.status === "resolved") {
+            meta.appendChild(el("span", { class: "pill good" }, "RESOLVED"));
+          } else {
+            meta.appendChild(el("span", { class: "pill good" }, "ON TIME"));
+          }
+          if (t.escalateToRefund) {
+            meta.appendChild(el("span", { class: "pill warn" }, "forRefund: " + fmtMoney(t.amountRequested)));
+          }
+          meta.appendChild(el("span", { class: "draftbadge" }, CONFIG.draftStatusLabel));
+          card.appendChild(meta);
+
+          const detailLine = "SKU: " + t.sku + " × " + t.qty + " · Order total: " + fmtMoney(t.orderTotal) + " · SLA due: " + new Date(t.slaDueAt).toLocaleString() + (t.firstResponseHours !== null && t.firstResponseHours !== undefined ? " · 1st response: " + t.firstResponseHours + "h" : "");
+          card.appendChild(el("div", { class: "hint" }, detailLine));
+
+          if (t.riskyFlags && t.riskyFlags.length) {
+            const fbox = el("div", { class: "flags" });
+            fbox.appendChild(el("h4", null, "Risky-promise warnings (" + t.riskyFlags.length + ")"));
+            const ul = el("ul");
+            for (const f of t.riskyFlags) ul.appendChild(el("li", null, f.message));
+            fbox.appendChild(ul);
+            card.appendChild(fbox);
+          }
+
+          card.appendChild(el("div", { class: "hint", style: "margin-top:.5rem" }, "Customer message:"));
+          card.appendChild(el("div", { class: "box" }, t.customerMessage));
+
+          card.appendChild(el("div", { class: "hint" }, "Reply draft (" + CONFIG.draftStatusLabel + "):"));
+          card.appendChild(el("div", { class: "box" }, t.replyDraft));
+
+          const actions = el("div", { class: "row", style: "margin-top:.6rem" });
+
+          const statusSel = el("select", { class: "inline-select", "aria-label": "Ticket status for " + t.ticketId });
+          for (const st of ["open", "waiting", "resolved"]) {
+            const opt = el("option", { value: st }, "Status: " + st);
+            if (t.status === st) opt.selected = true;
+            statusSel.appendChild(opt);
+          }
+          statusSel.addEventListener("change", () => {
+            t.status = statusSel.value;
+            if (t.status === "resolved" && (t.firstResponseHours === null || t.firstResponseHours === undefined)) {
+              const elapsedHrs = Math.max(0.1, round2((Date.now() - Date.parse(t.createdAt)) / 3600000));
+              t.firstResponseHours = elapsedHrs;
+            }
+            saveState();
+            renderSummaryAndLog();
+            setStatus("Updated " + t.ticketId + " status to " + t.status + ".");
+          });
+          actions.appendChild(statusSel);
+
+          const btnEsc = el("button", { type: "button", class: "ghost small" }, t.escalateToRefund ? "Remove from forRefund" : "Escalate to forRefund");
+          btnEsc.addEventListener("click", () => {
+            t.escalateToRefund = !t.escalateToRefund;
+            saveState();
+            renderSummaryAndLog();
+            setStatus(t.ticketId + (t.escalateToRefund ? " escalated to forRefund." : " removed from forRefund."));
+          });
+          actions.appendChild(btnEsc);
+
+          const btnCopyDraft = el("button", { type: "button", class: "ghost small" }, "Copy reply draft");
+          btnCopyDraft.addEventListener("click", () => copyText(t.replyDraft, "Reply draft for " + t.ticketId));
+          actions.appendChild(btnCopyDraft);
+
+          const btnCopySum = el("button", { type: "button", class: "ghost small" }, "Copy ticket summary");
+          btnCopySum.addEventListener("click", () => {
+            const sumText = [
+              t.ticketId + " | Order " + t.orderId + " | " + t.customerName,
+              "SKU: " + t.sku + " x " + t.qty + " | Total: " + fmtMoney(t.orderTotal),
+              "Category: " + t.category + " | Channel: " + t.channel + " | Priority: " + t.priority + " | Status: " + t.status + (t.overdue ? " (OVERDUE)" : ""),
+              "Escalated to forRefund: " + (t.escalateToRefund ? "Yes (" + fmtMoney(t.amountRequested) + ")" : "No"),
+              "Message: " + t.customerMessage
+            ].join("\n");
+            copyText(sumText, "Summary for " + t.ticketId);
+          });
+          actions.appendChild(btnCopySum);
+
+          const btnDel = el("button", { type: "button", class: "danger small" }, "Delete");
+          btnDel.addEventListener("click", () => {
+            state.tickets.splice(idx, 1);
+            saveState();
+            renderSummaryAndLog();
+            setStatus("Removed ticket " + t.ticketId + ".");
+          });
+          actions.appendChild(btnDel);
+
+          card.appendChild(actions);
+          logWrap.appendChild(card);
+        });
+      }
+
+      /* =====================================================================
+         Copy & Download Helpers
+         ===================================================================== */
+      function copyText(text, label) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(
+            () => setStatus("Copied " + label + " to clipboard."),
+            () => setStatus("Copy blocked by browser; use Download instead.", true)
+          );
+        } else {
+          setStatus("Clipboard API unavailable; use Download instead.", true);
+        }
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = el("a", { href: url, download: filename });
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setStatus("Downloaded " + filename + ".");
+      }
+
+      /* =====================================================================
+         Event Wiring
+         ===================================================================== */
+      function init() {
+        populateSelect($("t-category"), CONFIG.categories);
+        populateSelect($("t-channel"), CONFIG.channels);
+        populateSelect($("t-priority"), CONFIG.priorities);
+        populateSelect($("t-tone"), CONFIG.tones);
+        $("t-priority").value = "normal";
+
+        loadState();
+        renderOrders();
+        syncAutoEscalate();
+        updateFormDraft(true);
+        renderSummaryAndLog();
+
+        $("btn-sample").addEventListener("click", () => {
+          const res = parseOrdersJson(JSON.stringify(CONFIG.sampleOrdersOutput));
+          if (!res.ok) return setStatus(res.error, true);
+          state.orders = res.orders;
+          saveState();
+          renderOrders();
+          updateFormDraft(true);
+          setStatus("Loaded " + state.orders.length + " sample Day 6 order lines.");
+        });
+
+        $("btn-load-json").addEventListener("click", () => {
+          const res = parseOrdersJson($("input-json").value);
+          if (!res.ok) return setStatus(res.error, true);
+          state.orders = res.orders;
+          saveState();
+          renderOrders();
+          updateFormDraft(true);
+          setStatus("Loaded " + state.orders.length + " order lines from pasted JSON.");
+        });
+
+        $("input-file").addEventListener("change", (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          if (file.size > CONFIG.maxInputBytes) {
+            ev.target.value = "";
+            return setStatus("File exceeds the 500 KB limit (" + Math.round(file.size / 1024) + " KB).", true);
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            const text = String(reader.result || "");
+            $("input-json").value = text;
+            const res = parseOrdersJson(text);
+            if (!res.ok) return setStatus(res.error, true);
+            state.orders = res.orders;
+            saveState();
+            renderOrders();
+            updateFormDraft(true);
+            setStatus("Loaded " + state.orders.length + " order lines from " + file.name + ".");
+          };
+          reader.onerror = () => setStatus("Failed to read file.", true);
+          reader.readAsText(file);
+        });
+
+        $("manual-order-form").addEventListener("submit", (ev) => {
+          ev.preventDefault();
+          const line = normalizeOrderLine({
+            orderId: $("m-order-id").value,
+            customerName: $("m-customer").value,
+            sku: $("m-sku").value,
+            qty: Number($("m-qty").value),
+            total: Number($("m-total").value),
+            lineTotal: Number($("m-total").value),
+            shippingMethod: $("m-shipping").value || "standard",
+            orderDate: $("m-date").value || new Date().toISOString().slice(0, 10),
+            status: "draft",
+            paymentStatus: "unpaid — no real payment taken"
+          });
+          if (!line) {
+            return setStatus("Invalid manual order line: provide Order ID, Customer, SKU, integer Qty >= 1, and numeric Total >= 0.", true);
+          }
+          if (state.orders.length >= CONFIG.maxOrdersLoaded) {
+            return setStatus("Order limit reached (" + CONFIG.maxOrdersLoaded + " lines).", true);
+          }
+          state.orders.unshift(line);
+          saveState();
+          renderOrders();
+          $("t-order").value = "0";
+          updateFormDraft(true);
+          $("manual-order-form").reset();
+          $("m-qty").value = "1";
+          $("m-shipping").value = "standard";
+          setStatus("Added manual order line " + line.orderId + ".");
+        });
+
+        $("t-order").addEventListener("change", () => updateFormDraft(true));
+        $("t-category").addEventListener("change", () => {
+          syncAutoEscalate();
+          updateFormDraft(true);
+        });
+        $("t-priority").addEventListener("change", () => updateFormDraft(true));
+        $("t-tone").addEventListener("change", () => updateFormDraft(true));
+        $("t-hours-open").addEventListener("input", updateSlaPreview);
+        $("t-amount").addEventListener("input", syncAutoEscalate);
+
+        $("t-message").addEventListener("input", () => {
+          const len = $("t-message").value.length;
+          $("msg-counter").textContent = len.toLocaleString() + " / " + CONFIG.maxMessageChars.toLocaleString();
+          updateLiveFlags();
+        });
+
+        $("reply-draft").addEventListener("input", () => {
+          $("reply-draft").dataset.edited = "1";
+          updateLiveFlags();
+        });
+
+        $("btn-regen-draft").addEventListener("click", () => {
+          delete $("reply-draft").dataset.edited;
+          updateFormDraft(true);
+          setStatus("Regenerated reply draft from CONFIG template.");
+        });
+
+        $("btn-copy-draft").addEventListener("click", () => {
+          copyText($("reply-draft").value, "current reply draft");
+        });
+
+        $("ticket-form").addEventListener("submit", (ev) => {
+          ev.preventDefault();
+          const order = getSelectedOrder();
+          if (!order) {
+            return setStatus("Load or add an order line first.", true);
+          }
+          const msg = $("t-message").value.trim();
+          if (!msg) {
+            return setStatus("Customer message is required.", true);
+          }
+          if (msg.length > CONFIG.maxMessageChars) {
+            return setStatus("Customer message exceeds " + CONFIG.maxMessageChars + " characters.", true);
+          }
+
+          const rawAmt = $("t-amount").value.trim();
+          let amountRequested = 0;
+          if (rawAmt !== "") {
+            amountRequested = Number(rawAmt);
+            if (!Number.isFinite(amountRequested) || amountRequested < 0) {
+              return setStatus("Amount requested must be a non-negative number.", true);
+            }
+            if (round2(amountRequested) > round2(order.total)) {
+              return setStatus("Blocked: amount requested (" + fmtMoney(amountRequested) + ") exceeds order total (" + fmtMoney(order.total) + ").", true);
+            }
+            amountRequested = round2(amountRequested);
+          }
+
+          const rawHoursOpen = $("t-hours-open").value.trim();
+          let hoursOpen = 0;
+          if (rawHoursOpen !== "") {
+            hoursOpen = Number(rawHoursOpen);
+            if (!Number.isFinite(hoursOpen) || hoursOpen < 0 || hoursOpen > 720) {
+              return setStatus("Hours since created must be between 0 and 720.", true);
+            }
+          }
+
+          const rawFirstResp = $("t-first-response").value.trim();
+          let firstResponseHours = null;
+          if (rawFirstResp !== "") {
+            const fr = Number(rawFirstResp);
+            if (!Number.isFinite(fr) || fr < 0 || fr > 720) {
+              return setStatus("First-response hours must be between 0 and 720.", true);
+            }
+            firstResponseHours = round2(fr);
+          }
+
+          const category = $("t-category").value;
+          const channel = $("t-channel").value;
+          const priority = $("t-priority").value;
+          const tone = $("t-tone").value;
+          const replyDraft = $("reply-draft").value.slice(0, CONFIG.maxReplyChars);
+          const escalateToRefund = Boolean($("t-escalate").checked || amountRequested > 0);
+          const riskyFlags = scanRiskyPromises(msg, replyDraft);
+
+          const nowMs = Date.now();
+          const createdDate = new Date(nowMs - hoursOpen * 3600 * 1000);
+          const createdAt = createdDate.toISOString();
+          const sla = computeSla(createdAt, priority, "open", nowMs);
+
+          const ticket = {
+            ticketId: nextTicketId(new Date(nowMs)),
+            createdAt,
+            slaTargetHours: sla.slaTargetHours,
+            slaDueAt: sla.slaDueAt,
+            overdue: sla.overdue,
+            status: "open",
+            firstResponseHours,
+            orderId: order.orderId,
+            customerName: order.customerName,
+            sku: order.sku,
+            qty: order.qty,
+            orderTotal: order.total,
+            lineTotal: order.lineTotal,
+            shippingMethod: order.shippingMethod,
+            orderDate: order.orderDate,
+            category,
+            channel,
+            priority,
+            tone,
+            customerMessage: msg,
+            replyDraft,
+            draftStatus: CONFIG.draftStatusLabel,
+            riskyFlags,
+            escalateToRefund,
+            amountRequested,
+            escalationReason: escalateToRefund ? (category + (amountRequested > 0 ? " (" + fmtMoney(amountRequested) + " requested)" : "")) : ""
+          };
+
+          state.tickets.unshift(ticket);
+          if (state.tickets.length > CONFIG.maxSavedTickets) {
+            state.tickets = state.tickets.slice(0, CONFIG.maxSavedTickets);
+          }
+          saveState();
+          renderSummaryAndLog();
+
+          $("t-message").value = "";
+          $("t-amount").value = "";
+          $("t-hours-open").value = "0";
+          $("t-first-response").value = "";
+          $("msg-counter").textContent = "0 / " + CONFIG.maxMessageChars.toLocaleString();
+          delete $("reply-draft").dataset.edited;
+          syncAutoEscalate();
+          updateFormDraft(true);
+
+          setStatus("Logged " + ticket.ticketId + (ticket.overdue ? " (OVERDUE)" : "") + (ticket.escalateToRefund ? " · escalated to forRefund." : "."));
+        });
+
+        $("btn-dl-json").addEventListener("click", () => {
+          const payload = buildSummaryAndExports();
+          downloadFile("support-output.json", JSON.stringify(payload, null, 2), "application/json");
+        });
+
+        $("btn-copy-json").addEventListener("click", () => {
+          const payload = buildSummaryAndExports();
+          copyText(JSON.stringify(payload, null, 2), "support-output.json");
+        });
+
+        $("btn-dl-csv").addEventListener("click", () => {
+          const payload = buildSummaryAndExports();
+          downloadFile("support-tickets.csv", buildCsv(payload), "text/csv;charset=utf-8");
+        });
+
+        $("btn-dl-md").addEventListener("click", () => {
+          const payload = buildSummaryAndExports();
+          downloadFile("support-summary.md", buildMarkdown(payload), "text/markdown;charset=utf-8");
+        });
+
+        $("btn-copy-md").addEventListener("click", () => {
+          const payload = buildSummaryAndExports();
+          copyText(buildMarkdown(payload), "Markdown report");
+        });
+
+        $("btn-clear").addEventListener("click", () => {
+          state.orders = [];
+          state.tickets = [];
+          state.seqCounter = 0;
+          try { localStorage.removeItem(CONFIG.storageKey); } catch (_e) {}
+          $("input-json").value = "";
+          $("t-message").value = "";
+          $("t-amount").value = "";
+          $("t-hours-open").value = "0";
+          $("t-first-response").value = "";
+          $("msg-counter").textContent = "0 / " + CONFIG.maxMessageChars.toLocaleString();
+          delete $("reply-draft").dataset.edited;
+          renderOrders();
+          updateFormDraft(true);
+          renderSummaryAndLog();
+          setStatus("Cleared all saved orders and tickets.");
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
