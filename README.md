@@ -27,6 +27,10 @@ Load the orders from the Day 6 Sales / Order Agent (`orders-output.json` → `fo
 
 Every adjustable setting (reply templates per category × tone, SLA hours, risky-promise regex rules, compensation policy limit, channels, categories, limits, ticket-ID prefix, sample data) is in the single `CONFIG` object at the top of the `<script>` in `index.html`.
 
+## Planned: non-coder front door (wizard.html)
+
+The current UI speaks developer language — JSON contracts, CONFIG blocks, export schemas. A separate **`wizard.html`** is planned as an additive layer that wraps the same engine in plain-English questions ("What did the customer say?", "Is something broken or missing?"), hiding the ticket schema underneath. **`index.html` stays frozen and untouched** — the wizard imports or mirrors `CONFIG` but never modifies the working build. Same engine, different front door, aimed at non-technical operators (daycare owners, solo sellers, service businesses).
+
 ## Inter-module contract
 - **Input (Day 6):** `orders-output.json` → `forSupport[{orderId, customerName, sku, qty, total, lineTotal, status, paymentStatus, shippingMethod, orderDate}]`. A bare `forSupport` array also works.
 - **Output (Day 7):** `support-output.json` (sample: [`sample-support-output.json`](sample-support-output.json)):
